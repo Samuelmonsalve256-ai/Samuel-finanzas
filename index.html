@@ -3909,7 +3909,7 @@ function avisoPresupuesto(cat, mes, anio){
 }
 
 function cambiarMesCat(delta){ cambiarMesGlobal(delta); }
-function setCatTipo(t){ sonido('tap'); catTipo=t; catAbierta=null; renderCats(); }
+function setCatTipo(t){ sonido('tap'); catTipo=t; catAbierta=null; window._cxSelNombre=null; renderCats(); }
 
 function renderCats() {
   if(donutInst){ donutInst.destroy(); donutInst=null; }
@@ -4169,6 +4169,8 @@ function toggleCx(i){
   sonido('tap');
   const e=window._cxEnts[i]; if(!e) return;
   catAbierta = catAbierta===e.name ? null : e.name;
+  // El anillo sigue a la tarjeta: al cerrarla se quita el resaltado, al abrir otra se resalta esa
+  window._cxSelNombre = catAbierta;
   renderCats();
 }
 
