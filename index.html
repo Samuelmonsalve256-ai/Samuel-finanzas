@@ -1720,6 +1720,45 @@ body.cap-velo #cap-wrap,body.cap-velo #kpi-capital-box{filter:blur(16px)}
 .cxr-centro.barra .cxr-c-nom{font-size:13.5px;max-width:none}
 .cxr-centro.barra em{margin-top:0}
 .cxr-centro.barra .cxr-c-otra{display:none}
+
+/* ══ Categorías más livianas ══ */
+.cxh-pres{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.cxh-pres-fila{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(255,255,255,.7);font-weight:600}
+.cxh-pres-fila span{display:flex;align-items:center;gap:6px}
+.cxh-pres-fila b{font-size:15px;color:#8FEBC2}
+.cxh-pres.cerca .cxh-pres-fila b{color:#F6C35B} .cxh-pres.mal .cxh-pres-fila b{color:#FFB3AB}
+.cxh-pres-barra{height:8px;border-radius:999px;background:rgba(255,255,255,.12);margin:8px 0 7px;overflow:hidden}
+.cxh-pres-barra i{display:block;height:100%;border-radius:999px;background:#3DDC97;animation:cxrBarra .9s cubic-bezier(.3,.8,.3,1) both;transform-origin:left}
+.cxh-pres.cerca .cxh-pres-barra i{background:#F6C35B} .cxh-pres.mal .cxh-pres-barra i{background:#FF8A80}
+.cxh-pres-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.cxh-pres-sub b{color:#fff}
+.cxh-pres-tip{position:relative;display:flex;gap:7px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.6);line-height:1.4}
+.cxh-pres-tip i{font-size:15px;margin-top:1px}
+.cxh-pres-tip b{color:#fff}
+.cxr-cuerpo.solo{justify-content:center}
+.cxr-fv{width:100%;background:var(--s1);border-radius:16px;padding:12px 14px;margin-top:4px}
+.cxr-fv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cxr-fv-hd span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--t0)}
+.cxr-fv-hd span i{color:#475569;font-size:16px}
+.cxr-fv-hd small{font-size:10.5px;color:var(--t3)}
+.cxr-fv .fv-barra{height:10px}
+.cxr-fv-filas{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.cxr-fv-filas>div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.cxr-fv-filas span{display:flex;align-items:center;gap:6px;color:var(--t2)}
+.cxr-fv-filas span b{color:var(--t0)}
+.cxr-fv-filas span i{width:10px;height:10px;border-radius:3px}
+.cxr-fv-filas>div>b{font-size:13.5px;color:var(--t0);display:flex;align-items:center;gap:6px}
+.cxr-fv-filas em{font-style:normal;font-size:11px;font-weight:650;padding:2px 6px;border-radius:999px}
+.cxr-fv-filas em.ok{background:var(--gl);color:var(--gd)} .cxr-fv-filas em.mal{background:var(--rl);color:var(--rd)}
+.cxr-fv-filas i.f{background:repeating-linear-gradient(135deg,#475569 0 5px,#5B677A 5px 10px)}
+.cxr-fv-filas i.v{background:var(--acc)}
+@media(min-width:720px){.cxr-cuerpo{justify-content:center;gap:48px}.cxr-cuerpo:not(.solo) .cxr-fv{flex:1;max-width:440px;margin-top:0;padding:18px}}
+.cxr-fv-frase{font-size:12.5px;color:var(--t1);margin:-2px 0 9px}
+.cxr-fv-frase b{color:var(--t0)}
+.dsc-mas{width:100%;display:flex;align-items:center;justify-content:center;gap:4px;border:none;border-top:1px solid var(--bdr);background:none;font-family:inherit;font-size:12.5px;font-weight:650;color:var(--t2);padding:10px 0 6px;cursor:pointer}
+.cx-sin{width:100%;display:flex;align-items:center;gap:8px;margin:6px 0 10px;padding:12px 14px;border:1px dashed var(--bdrm);border-radius:14px;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer}
+.cx-sin i:first-child{font-size:17px}
+.cx-sin i:last-child{margin-left:auto}
 </style>
 </head>
 <body>
@@ -4170,7 +4209,7 @@ function renderCats() {
     </div>
   </div>`;
 
-  // ── Tarjeta principal ──
+  // ── Tarjeta principal: total del mes y, en gastos, el presupuesto adentro ──
   const cHero=lider ? catClr(lider.name) : (esG?'#C8423B':'#13795B');
   let deltaHTML='';
   if(totalPrev>0){
@@ -4178,33 +4217,47 @@ function renderCats() {
     const bueno = esG ? d<=0 : d>=0;
     deltaHTML=`<span class="cx-hero-chip ${bueno?'ok':'mal'}">${d>0?'▲':d<0?'▼':'='} ${Math.abs(d)}% vs ${MS[prev.mes]}</span>`;
   } else if(total>0) deltaHTML=`<span class="cx-hero-chip">Sin datos de ${MS[prev.mes]}</span>`;
-  const heroHTML=`<div class="cx-hero" style="--c:${cHero}">
-    <div class="cx-hero-glow"></div>
-    <div class="cx-hero-lbl">${esG?'Gastaste':'Te ingresó'} en ${MF[mes]}</div>
-    <div class="cx-hero-total">${fmt(total)}</div>
-    <div class="cx-hero-row">${deltaHTML}
-      ${lider?`<span class="cx-hero-chip">${catIcoHTML(lider.name)} ${esc(lider.name)} · ${total?Math.round(lider.val/total*100):0}%</span>`:''}
-    </div>
-  </div>`;
-
-  // ── Presupuesto del mes (gastos) ──
-  let presHTML='';
+  let presIn='';
   if(esG){
     const conPres=ents.filter(e=>e.budget>0);
     if(conPres.length){
       const tope=conPres.reduce((s,e)=>s+e.budget,0), usado=conPres.reduce((s,e)=>s+e.val,0);
       const pct=Math.round(usado/tope*100), pasadas=conPres.filter(e=>e.val>e.budget).length;
-      const col=pct>=100?'var(--r)':pct>=80?'var(--am)':'var(--g)';
-      presHTML=`<div class="cx-pres">
-        <div class="cx-pres-row"><span class="cx-pres-lbl"><i class="ti ti-target-arrow"></i>Presupuesto del mes</span><span class="cx-pres-pct" style="color:${col}">${pct}%</span></div>
-        <div class="cx-pres-val">${fmt(usado)} <span>de ${fmt(tope)}</span></div>
-        <div class="cx-bar big"><div class="cx-fill" style="width:${Math.min(pct,100)}%;background:${col}"></div></div>
-        <div class="cx-pres-sub">${usado<=tope?`Te quedan <b>${fmt(tope-usado)}</b>`:`Te pasaste por <b style="color:var(--rd)">${fmt(usado-tope)}</b>`}
-          ${pasadas?` · <span style="color:var(--rd);font-weight:700">${pasadas} categoría${pasadas>1?'s':''} pasada${pasadas>1?'s':''}</span>`:''}</div>
+      const est=pct>=100?'mal':pct>=80?'cerca':'ok';
+      presIn=`<div class="cxh-pres ${est}">
+        <div class="cxh-pres-fila"><span><i class="ti ti-target-arrow"></i>Presupuesto</span><b>${pct}%</b></div>
+        <div class="cxh-pres-barra"><i style="width:${Math.min(pct,100)}%"></i></div>
+        <div class="cxh-pres-sub">${usado<=tope?`Te quedan <b>${fmt(tope-usado)}</b> de ${fmt(tope)}`:`Te pasaste por <b>${fmt(usado-tope)}</b> de ${fmt(tope)}`}${pasadas?` · ${pasadas} categoría${pasadas>1?'s':''} pasada${pasadas>1?'s':''}`:''}</div>
       </div>`;
-    } else {
-      presHTML=`<div class="cx-pres vacio"><i class="ti ti-target-arrow"></i><span>Ponle presupuesto a tus categorías y aquí verás cuánto te queda en el mes. Toca una categoría → <b>Editar</b>.</span></div>`;
-    }
+    } else presIn=`<div class="cxh-pres-tip"><i class="ti ti-target-arrow"></i>Ponle presupuesto a tus categorías desde <b>Editar</b> y aquí verás cuánto te queda.</div>`;
+  }
+  const heroHTML=`<div class="cx-hero" style="--c:${cHero}">
+    <div class="cx-hero-glow"></div>
+    <div class="cx-hero-lbl">${esG?'Gastaste':'Te ingresó'} en ${MF[mes]}</div>
+    <div class="cx-hero-total">${fmt(total)}</div>
+    <div class="cx-hero-row">${deltaHTML}</div>
+    ${presIn}
+  </div>`;
+  const presHTML='';
+
+  // ── Fijos y variables (se muestra dentro de la tarjeta del anillo) ──
+  const fijas=getFijas();
+  let fvSlim='';
+  if(esG && total>0){
+    const fijo=conMov.filter(e=>fijas.has(e.name)).reduce((a,e)=>a+e.val,0), vari=total-fijo;
+    const fijoP=conMov.filter(e=>fijas.has(e.name)).reduce((a,e)=>a+e.prev,0), variP=totalPrev-fijoP;
+    const pf=Math.round(fijo/total*100);
+    let dv='';
+    if(variP>0){ const d=Math.round((vari-variP)/variP*100); dv=`<em class="${d<=0?'ok':'mal'}">${d>0?'▲':d<0?'▼':'='} ${Math.abs(d)}%</em>`; }
+    fvSlim=`<div class="cxr-fv">
+      <div class="cxr-fv-hd"><span><i class="ti ti-scale"></i>Fijos y variables</span>${Array.isArray(ajustesNube.cat_fijas)?'':'<small>sugerido · cámbialo en Editar</small>'}</div>
+      <div class="cxr-fv-frase">De cada <b>$100</b> que gastaste, <b>$${pf}</b> fueron fijos.</div>
+      <div class="fv-barra"><i class="f" style="--w:${pf}%"></i><i class="v" style="--w:${100-pf}%"></i></div>
+      <div class="cxr-fv-filas">
+        <div><span><i class="f"></i>Fijos <b>${pf}%</b></span><b>${fmtCap(fijo)}</b></div>
+        <div><span><i class="v"></i>Variables <b>${100-pf}%</b></span><b>${fmtCap(vari)} ${dv}</b></div>
+      </div>
+    </div>`;
   }
 
   // ── Anillo: cómo se reparte el mes ──
@@ -4220,41 +4273,18 @@ function renderCats() {
     <div class="cxr-hd"><span><i class="ti ti-${cxVista==='cuadros'?'layout-board-split':'chart-donut-3'}"></i>Cómo se reparte</span>
       <div class="cxr-vista"><button class="${cxVista==='anillo'?'on':''}" onclick="setCxVista('anillo')" aria-label="Ver como anillo"><i class="ti ti-chart-donut-3"></i>Anillo</button><button class="${cxVista==='cuadros'?'on':''}" onclick="setCxVista('cuadros')" aria-label="Ver como cuadros"><i class="ti ti-layout-board-split"></i>Cuadros</button></div></div>
     <div class="cxr-ayuda">${CX_HOVER?'Pasa el mouse para ver · clic para abrir el detalle':(cxVista==='cuadros'?'Toca un cuadro · otra vez para abrir el detalle':'Toca una porción · otra vez para abrir el detalle')}</div>
-    ${cxVista==='cuadros'?`<div class="cxt" id="cxt" onmouseleave="cxVistaPrevia(null)"></div><div class="cxr-centro barra" id="cxr-centro"></div>`:`
-    <div class="cxr-cuerpo">
+    ${cxVista==='cuadros'?`<div class="cxt" id="cxt" onmouseleave="cxVistaPrevia(null)"></div><div class="cxr-centro barra" id="cxr-centro"></div>${fvSlim}`:`
+    <div class="cxr-cuerpo${fvSlim?'':' solo'}">
       <div class="cxr-anillo">
         <canvas id="donutChart" role="img" aria-label="Distribución por categoría"></canvas>
         <div class="cxr-centro" id="cxr-centro"></div>
       </div>
-      <div class="cxr-ley">${segs.map((x,k)=>{ const pc=total?x.val/total*100:0;
-        return `<button style="--c:${x.color};--w:${pc}%" onclick="cxTocar(${k})" onmouseenter="cxVistaPrevia(${k})" onmouseleave="cxVistaPrevia(null)">
-          <span class="cxr-ley-ico">${x.otras?'<i class="ti ti-dots"></i>':catIcoHTML(x.name)}</span>
-          <span class="cxr-ley-t"><b>${esc(x.name)}</b><small>${fmt(x.val)}${x.otras?` · ${x.cuantas} categorías`:''}</small><i></i></span>
-          <span class="cxr-ley-p">${pc<1?'<1':Math.round(pc)}%</span>
-        </button>`; }).join('')}</div>
+      ${fvSlim}
     </div>`}
   </div>`:'';
 
-  // ── Fijos y variables (gastos) ──
-  const fijas=getFijas();
-  let fvHTML='';
-  if(esG && total>0){
-    const fijo=conMov.filter(e=>fijas.has(e.name)).reduce((a,e)=>a+e.val,0), vari=total-fijo;
-    const fijoP=conMov.filter(e=>fijas.has(e.name)).reduce((a,e)=>a+e.prev,0), variP=totalPrev-fijoP;
-    const pf=Math.round(fijo/total*100);
-    let dv='';
-    if(variP>0){ const d=Math.round((vari-variP)/variP*100); dv=`<span class="cx-chip ${d<=0?'ok':'mal'}">${d>0?'▲':d<0?'▼':'='} ${Math.abs(d)}% vs ${MS[prev.mes]}</span>`; }
-    const nomF=conMov.filter(e=>fijas.has(e.name)).map(e=>e.name);
-    fvHTML=`<div class="fv">
-      <div class="fv-hd"><span><i class="ti ti-scale"></i>Fijos y variables</span><small>${Array.isArray(ajustesNube.cat_fijas)?'':'sugerido · cámbialo en Editar'}</small></div>
-      <div class="fv-frase">De cada <b>$100</b> que gastaste, <b>$${pf}</b> fueron gastos fijos.</div>
-      <div class="fv-barra"><i class="f" style="--w:${pf}%"></i><i class="v" style="--w:${100-pf}%"></i></div>
-      <div class="fv-cols">
-        <div><span><i class="f"></i>Fijos · ${pf}%</span><b>${fmt(fijo)}</b><small>${nomF.length?esc(nomF.slice(0,3).join(', '))+(nomF.length>3?'…':''):'Ninguna categoría marcada'}</small></div>
-        <div><span><i class="v"></i>Variables · ${100-pf}%</span><b>${fmt(vari)}</b><small>Lo que tú controlas ${dv}</small></div>
-      </div>
-    </div>`;
-  }
+  // ── Fijos y variables (gastos): barrita dentro de la tarjeta del anillo ──
+  const fvHTML='';
 
   // ── Lo que encontré: comparaciones automáticas con tu promedio ──
   let descHTML='';
@@ -4288,8 +4318,9 @@ function renderCats() {
     window._cxHall=top;
     descHTML=`<div class="dsc">
       <div class="dsc-hd"><span><i class="ti ti-bulb"></i>Lo que encontré</span><small>vs tus últimos 3 meses</small></div>
-      ${top.length?top.map((h,k)=>`<button class="dsc-it" style="--c:${h.col};--d:${k*70}ms" onclick="abrirHallazgo(${k})">
+      ${top.length?(window._dscTodos?top:top.slice(0,1)).map((h,k)=>`<button class="dsc-it" style="--c:${h.col};--d:${k*70}ms" onclick="abrirHallazgo(${k})">
           <span class="dsc-ico"><i class="ti ${h.ico}"></i></span><span class="dsc-txt">${h.txt}</span><i class="ti ti-chevron-right dsc-ir"></i></button>`).join('')
+        +(top.length>1?`<button class="dsc-mas" onclick="window._dscTodos=!window._dscTodos;sonido('tap');renderCats()">${window._dscTodos?'Ver menos':`Ver ${top.length-1} más`}<i class="ti ti-chevron-${window._dscTodos?'up':'down'}"></i></button>`:'')
         :`<div class="dsc-nada"><i class="ti ti-circle-check"></i>Todo en orden: tus categorías van parecidas a tu promedio.</div>`}
     </div>`;
   }
@@ -4325,10 +4356,12 @@ function renderCats() {
     </div>`;
   };
   const cardsHTML=conMov.map(tarjeta).join('');
-  const sinHTML=sinMov.length?`<div class="cx-sec">Sin movimientos en ${MF[mes]}</div>`+sinMov.map(tarjeta).join(''):'';
+  const sinHTML=sinMov.length?`<button class="cx-sin" onclick="window._cxSinAbierto=!window._cxSinAbierto;sonido('tap');renderCats()">
+      <i class="ti ti-folder${window._cxSinAbierto?'-open':''}"></i>${window._cxSinAbierto?'Ocultar':'Ver'} ${sinMov.length} categoría${sinMov.length!==1?'s':''} sin movimientos<i class="ti ti-chevron-${window._cxSinAbierto?'up':'down'}"></i></button>`
+    +(window._cxSinAbierto?sinMov.map(tarjeta).join(''):''):'';
 
   wrap.innerHTML=toggleHTML+heroHTML+presHTML+donutHTML+fvHTML+descHTML+
-    `<div class="cx-sec">${conMov.length?'Por categoría — toca para ver detalle':'Sin '+(esG?'gastos':'ingresos')+' en '+MF[mes]}</div>`+
+    `<div class="cx-sec">${conMov.length?'Tus categorías':'Sin '+(esG?'gastos':'ingresos')+' en '+MF[mes]}</div>`+
     cardsHTML+sinHTML+
     `<button class="cx-nueva" onclick="abrirCatSheet(null)"><i class="ti ti-plus"></i>Nueva categoría de ${esG?'gasto':'ingreso'}</button>`;
 
