@@ -1536,6 +1536,55 @@ html.txt-grande body{zoom:1.1}
 .day-sem span{font-size:12px;font-weight:650;color:var(--t2)}
 .day-sem .top span{color:var(--tc)}
 @keyframes semSube{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Capital bloqueado de nuevo */
+.cap-bloqueado{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:420px;margin:24px auto;background:#fff;border:1px solid var(--bdr);border-radius:24px;padding:30px 22px;box-shadow:var(--shadow);animation:cpEntra .35s ease both}
+.cap-bloq-ico{width:64px;height:64px;border-radius:20px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:6px;box-shadow:0 14px 28px -14px rgba(14,17,22,.7)}
+.cap-bloqueado b{font-size:18px;color:var(--t0)}
+.cap-bloqueado span{font-size:13.5px;color:var(--t2);line-height:1.45}
+.cap-bloqueado button{margin-top:10px;display:flex;align-items:center;gap:6px;border:none;background:var(--ink);color:#fff;font-family:inherit;font-weight:650;font-size:14px;padding:12px 18px;border-radius:999px;cursor:pointer}
+body.cap-velo #cap-wrap,body.cap-velo #kpi-capital-box{filter:blur(16px)}
+
+/* ══ Categorías · anillo ══ */
+.cxr{background:#fff;border:1px solid var(--bdr);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.cxr-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cxr-hd span{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:650;color:var(--t0)}
+.cxr-hd span i{font-size:18px;color:var(--acc)}
+.cxr-hd small{font-size:11.5px;color:var(--t3)}
+.cxr-cuerpo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cxr-anillo{position:relative;width:min(270px,78vw);aspect-ratio:1}
+.cxr-centro{position:absolute;inset:23%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;gap:1px;
+  background:radial-gradient(circle,#fff 60%,var(--s1));box-shadow:inset 0 0 0 1px var(--bdr),0 10px 24px -18px rgba(14,17,22,.4)}
+.cxr-centro>*{animation:cxrEntra .3s ease both}
+@keyframes cxrEntra{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
+.cxr-c-lbl{font-size:11.5px;color:var(--t3);font-weight:600}
+.cxr-c-val{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--t0);line-height:1.15}
+.cxr-centro small{font-size:11px;color:var(--t3)}
+.cxr-c-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);margin-bottom:2px}
+.cxr-c-ico i{color:var(--c)}
+.cxr-c-nom{font-size:12px;font-weight:650;color:var(--c);max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxr-centro.sel .cxr-c-val{font-size:20px}
+.cxr-centro em{font-style:normal;font-size:10.5px;font-weight:650;color:var(--t2);background:var(--s1);padding:2px 7px;border-radius:999px;margin-top:3px}
+.cxr-centro em.ok{color:var(--gd);background:var(--gl)} .cxr-centro em.mal{color:var(--rd);background:var(--rl)}
+.cxr-ley{width:100%;display:flex;flex-direction:column;gap:2px}
+.cxr-ley button{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;width:100%;padding:8px 8px;border:none;background:none;border-radius:14px;font-family:inherit;text-align:left;cursor:pointer;transition:background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.cxr-ley button:active{transform:scale(.99)}
+.cxr-ley button.on{background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 35%,#fff)}
+.cxr.con-sel .cxr-ley button:not(.on){opacity:.5}
+.cxr-ley-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.cxr-ley-ico i{color:var(--c)}
+.cxr-ley-t{min-width:0;display:flex;flex-direction:column}
+.cxr-ley-t b{font-size:13.5px;font-weight:650;color:var(--t0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxr-ley-t small{font-size:11.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxr-ley-t i{display:block;height:4px;border-radius:999px;background:var(--s2);margin-top:5px;position:relative;overflow:hidden}
+.cxr-ley-t i::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:999px;animation:cxrBarra .8s cubic-bezier(.3,.8,.3,1) both;transform-origin:left}
+@keyframes cxrBarra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cxr-ley-p{font-size:15px;font-weight:700;color:var(--t0);min-width:40px;text-align:right}
+@media(min-width:720px){
+  .cxr-cuerpo{flex-direction:row;align-items:center;gap:24px}
+  .cxr-anillo{width:280px;flex-shrink:0}
+  .cxr-ley{flex:1}
+}
 </style>
 </head>
 <body>
@@ -2359,6 +2408,58 @@ function toggleCapVisibility(){
     setCapVisibility(true);
   }
 }
+
+// ── Capital: se vuelve a bloquear solo ──
+// Si sales de Capital (otra pestaña u otra app) por más de 1 minuto, o te quedas 3 minutos
+// sin tocar nada dentro de Capital, se bloquea de nuevo y pide el PIN.
+const CAP_FUERA_MS=60*1000, CAP_QUIETO_MS=3*60*1000;
+let capSalida=0, capActividad=Date.now();
+function enCapital(){ return document.getElementById('page-capital').classList.contains('active'); }
+function bloquearCapital(motivo){
+  if(!capitalUnlocked && document.getElementById('kpi-capital-box').classList.contains('cap-hidden')) return;
+  capitalUnlocked=false; capSalida=0;
+  setCapVisibility(true);
+  const hoja=document.getElementById('cap-sheet'); if(hoja && hoja.style.display!=='none'){ hoja.style.display='none'; capSheet=null; clearInterval(window._capReloj); }
+  document.querySelectorAll('.cel').forEach(e=>e.remove());
+  if(capInst){ capInst.destroy(); capInst=null; }
+  document.body.classList.remove('cap-velo');
+  if(enCapital()){ pintarCapBloqueado(motivo); pedirPinCapital(); }
+}
+function pintarCapBloqueado(motivo){
+  const w=document.getElementById('cap-wrap'); if(!w) return;
+  w.innerHTML=`<div class="cap-bloqueado">
+    <div class="cap-bloq-ico"><i class="ti ti-lock"></i></div>
+    <b>Capital bloqueado</b>
+    <span>${motivo||'Se bloqueó para proteger tu información.'}</span>
+    <button onclick="pedirPinCapital()"><i class="ti ti-lock-open"></i>Desbloquear con mi PIN</button>
+  </div>`;
+}
+function pedirPinCapital(){
+  requirePin('Ingresa tu PIN para ver el Capital',()=>{
+    capitalUnlocked=true; capActividad=Date.now(); capSalida=enCapital()?0:Date.now();
+    setCapVisibility(false);
+    if(enCapital()) renderCapital();
+  });
+}
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>{ capActividad=Date.now(); },{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{
+  if(!capitalUnlocked) return;
+  if(document.visibilityState==='hidden'){
+    if(!capSalida) capSalida=Date.now();
+    document.body.classList.add('cap-velo');   // así la vista previa del iPhone no muestra tu capital
+  } else {
+    if(capSalida && Date.now()-capSalida>CAP_FUERA_MS){ bloquearCapital('Se bloqueó porque saliste de la app un rato.'); return; }
+    if(enCapital()) capSalida=0;
+    capActividad=Date.now();
+    document.body.classList.remove('cap-velo');
+  }
+});
+setInterval(()=>{
+  if(!capitalUnlocked || document.visibilityState==='hidden') return;
+  const ahora=Date.now();
+  if(enCapital()){ if(ahora-capActividad>CAP_QUIETO_MS) bloquearCapital('Se bloqueó porque pasaron 3 minutos sin actividad.'); }
+  else if(capSalida && ahora-capSalida>CAP_FUERA_MS) bloquearCapital();
+},10000);
 
 // ── Build entry card ──
 const fechaCorta = f => { if(!f) return 'Sin fecha'; const [y,m,d]=String(f).split('-').map(Number); return d+' '+MS[m-1].toLowerCase()+(y!==new Date().getFullYear()?' '+y:''); };
@@ -3878,13 +3979,29 @@ function renderCats() {
     }
   }
 
-  // ── Dona ──
-  const donutHTML=conMov.length?`<div class="cx-donut">
-    <div class="cx-donut-box">
-      <canvas id="donutChart" role="img" aria-label="Distribución por categoría"></canvas>
-      <div class="cx-donut-center"><div class="n">${conMov.length} categoría${conMov.length!==1?'s':''}</div><div class="v">${fmt(total)}</div></div>
+  // ── Anillo: cómo se reparte el mes ──
+  // Las categorías pequeñas se agrupan en "Otras" para que el anillo se lea bien
+  let segs=conMov.map(e=>({name:e.name, val:e.val, prev:e.prev, n:e.n, color:e.existe?catClr(e.name):'#94a3b8', otras:false}));
+  if(segs.length>7){
+    const resto=segs.slice(6);
+    segs=segs.slice(0,6).concat([{name:'Otras', val:resto.reduce((x,y)=>x+y.val,0), prev:resto.reduce((x,y)=>x+y.prev,0), n:resto.reduce((x,y)=>x+y.n,0), color:'#9AA4B2', otras:true, cuantas:resto.length}]);
+  }
+  window._cxSegs=segs; window._cxTotal=total; window._cxEsG=esG; window._cxPrevMes=prev.mes;
+  if(!segs.some(x=>x.name===window._cxSelNombre)) window._cxSelNombre=null;
+  const donutHTML=segs.length?`<div class="cxr">
+    <div class="cxr-hd"><span><i class="ti ti-chart-donut-3"></i>Cómo se reparte</span><small>toca una porción</small></div>
+    <div class="cxr-cuerpo">
+      <div class="cxr-anillo">
+        <canvas id="donutChart" role="img" aria-label="Distribución por categoría"></canvas>
+        <div class="cxr-centro" id="cxr-centro"></div>
+      </div>
+      <div class="cxr-ley">${segs.map((x,k)=>{ const pc=total?x.val/total*100:0;
+        return `<button style="--c:${x.color};--w:${pc}%" onclick="cxSeleccionar(${k})">
+          <span class="cxr-ley-ico">${x.otras?'<i class="ti ti-dots"></i>':catIcoHTML(x.name)}</span>
+          <span class="cxr-ley-t"><b>${esc(x.name)}</b><small>${fmt(x.val)}${x.otras?` · ${x.cuantas} categorías`:''}</small><i></i></span>
+          <span class="cxr-ley-p">${pc<1?'<1':Math.round(pc)}%</span>
+        </button>`; }).join('')}</div>
     </div>
-    <div class="cx-legend">${conMov.slice(0,6).map(e=>`<span><i style="background:${catClr(e.name)}"></i>${esc(e.name)}</span>`).join('')}</div>
   </div>`:'';
 
   // ── Tarjetas ──
@@ -3927,11 +4044,64 @@ function renderCats() {
 
   const canvas=document.getElementById('donutChart');
   if(canvas){
+    const pista={id:'cxPista',
+      beforeDatasetsDraw(ch){ const m=ch.getDatasetMeta(0).data[0]; if(!m) return; const c=ch.ctx;
+        c.save(); c.beginPath(); c.arc(m.x,m.y,(m.innerRadius+m.outerRadius)/2,0,Math.PI*2); c.lineWidth=m.outerRadius-m.innerRadius; c.strokeStyle='#F1F3F6'; c.stroke(); c.restore(); },
+      beforeDatasetDraw(ch){ ch.ctx.save(); ch.ctx.shadowColor='rgba(14,17,22,.18)'; ch.ctx.shadowBlur=14; ch.ctx.shadowOffsetY=6; },
+      afterDatasetDraw(ch){ ch.ctx.restore(); },
+      afterDatasetsDraw(ch){ // % sobre las porciones grandes
+        const sel=cxSelIdx(), c=ch.ctx;
+        ch.getDatasetMeta(0).data.forEach((arc,k)=>{
+          const v=segs[k].val/(total||1); if(v<0.08 || (sel!==null && sel!==k)) return;
+          const ang=(arc.startAngle+arc.endAngle)/2, r=(arc.innerRadius+arc.outerRadius)/2;
+          c.save(); c.font='700 11px Geist, -apple-system, sans-serif'; c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
+          c.fillText(Math.round(v*100)+'%', arc.x+Math.cos(ang)*r, arc.y+Math.sin(ang)*r); c.restore(); });
+      }};
     donutInst=new Chart(canvas,{type:'doughnut',
-      data:{labels:conMov.map(e=>e.name),datasets:[{data:conMov.map(e=>Math.round(e.val)),backgroundColor:conMov.map(e=>catClr(e.name)),borderWidth:3,borderColor:'#fff',hoverOffset:8,borderRadius:6}]},
-      options:{responsive:true,maintainAspectRatio:false,cutout:'72%',layout:{padding:14},
-        plugins:{legend:{display:false},tooltip:{padding:8,callbacks:{label:ctx=>' '+fmt(ctx.raw)+' · '+(total?Math.round(ctx.raw/total*100):0)+'%'}}}}});
+      data:{labels:segs.map(x=>x.name),datasets:[{data:segs.map(x=>Math.round(x.val)),backgroundColor:cxColores(),offset:cxOffsets(),
+        borderWidth:0,spacing:segs.length>1?3:0,borderRadius:8,hoverOffset:0}]},
+      plugins:[pista],
+      options:{responsive:true,maintainAspectRatio:false,cutout:'68%',layout:{padding:12},
+        animation:{animateRotate:true,animateScale:true,duration:900,easing:'easeOutQuart'},
+        events:['click'],
+        onClick:(e,els)=>{ if(els&&els.length) cxSeleccionar(els[0].index); else if(window._cxSelNombre) cxSeleccionar(null); },
+        plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+    pintarCxCentro();
+    document.querySelectorAll('.cxr-ley button').forEach((b,k)=>b.classList.toggle('on',k===cxSelIdx()));
+    document.querySelector('.cxr').classList.toggle('con-sel',cxSelIdx()!==null);
   }
+}
+
+// ── Anillo de categorías: selección y centro ──
+function cxSelIdx(){ const segs=window._cxSegs||[]; const k=segs.findIndex(x=>x.name===window._cxSelNombre); return k<0?null:k; }
+function cxColores(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((x,k)=>sel===null||sel===k?x.color:(x.color.length===7?x.color+'38':x.color)); }
+function cxOffsets(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((_,k)=>sel===k?10:0); }
+function cxSeleccionar(k){
+  const segs=window._cxSegs||[];
+  const nombre = k===null||k===undefined ? null : segs[k].name;
+  window._cxSelNombre = window._cxSelNombre===nombre ? null : nombre;
+  sonido('tap');
+  if(donutInst){ const d=donutInst.data.datasets[0]; d.backgroundColor=cxColores(); d.offset=cxOffsets(); donutInst.update(); }
+  pintarCxCentro();
+  const sel=cxSelIdx();
+  document.querySelectorAll('.cxr-ley button').forEach((b,i)=>b.classList.toggle('on',i===sel));
+  const box=document.querySelector('.cxr'); if(box) box.classList.toggle('con-sel',sel!==null);
+}
+function pintarCxCentro(){
+  const el=document.getElementById('cxr-centro'); if(!el) return;
+  const segs=window._cxSegs||[], total=window._cxTotal||0, esG=window._cxEsG, sel=cxSelIdx();
+  if(sel===null){
+    el.innerHTML=`<span class="cxr-c-lbl">${esG?'Gastaste':'Te entró'}</span><b class="cxr-c-val">${fmtCap(total)}</b><small>${(n=>`${n} categoría${n!==1?'s':''}`)(segs.reduce((a,x)=>a+(x.otras?x.cuantas:1),0))}</small>`;
+    el.style.removeProperty('--c'); el.classList.remove('sel'); return;
+  }
+  const x=segs[sel], pc=total?x.val/total*100:0;
+  let vs='';
+  if(x.prev>0){ const d=Math.round((x.val-x.prev)/x.prev*100), bueno=esG?d<=0:d>=0;
+    vs=`<em class="${Math.abs(d)<1?'':bueno?'ok':'mal'}">${Math.abs(d)<1?'= igual':`${d>0?'▲':'▼'} ${Math.abs(d)}%`} vs ${MS[window._cxPrevMes]}</em>`; }
+  else vs=`<em>nuevo este mes</em>`;
+  el.style.setProperty('--c',x.color); el.classList.add('sel');
+  el.innerHTML=`<span class="cxr-c-ico">${x.otras?'<i class="ti ti-dots"></i>':catIcoHTML(x.name)}</span>
+    <span class="cxr-c-nom">${esc(x.name)}</span><b class="cxr-c-val">${fmtCap(x.val)}</b><small>${pc<1?'<1':Math.round(pc)}% del total</small>${vs}`;
 }
 
 // Detalle de una categoría: evolución de 12 meses, movimientos del mes y botón Editar
@@ -4223,9 +4393,12 @@ function toggleCapVisibility(){
   const box=document.getElementById('kpi-capital-box');
   const isHidden=box.classList.contains('cap-hidden');
   if(isHidden){
-    requirePin('Para ver el capital necesitas tu PIN',()=>{ setCapVisibility(false); });
+    requirePin('Para ver el capital necesitas tu PIN',()=>{
+      capitalUnlocked=true; capActividad=Date.now(); capSalida=enCapital()?0:Date.now();
+      setCapVisibility(false);
+    });
   } else {
-    setCapVisibility(true);
+    bloquearCapital();
   }
 }
 
@@ -4840,6 +5013,11 @@ function selectVbar(idx){
 // ── Tab switch ──
 function showTab(name) {
   sonido('tap');
+  // Al salir de Capital empieza a contar el tiempo para volver a bloquearlo
+  if(capitalUnlocked && enCapital() && name!=='capital') capSalida=Date.now();
+  if(name==='capital' && capitalUnlocked && capSalida && Date.now()-capSalida>CAP_FUERA_MS){
+    capitalUnlocked=false; capSalida=0; setCapVisibility(true);
+  }
   ['registro','analisis','capital','resumen','compromisos','categorias'].forEach(n=>{
     document.getElementById('t-'+n).classList.toggle('active',n===name);
     document.getElementById('page-'+n).classList.toggle('active',n===name);
@@ -4852,7 +5030,7 @@ function showTab(name) {
       document.getElementById('t-registro').classList.add('active');
       document.getElementById('page-registro').classList.add('active');
       requirePin('Ingresa tu PIN para ver el Capital',()=>{
-        capitalUnlocked=true;
+        capitalUnlocked=true; capSalida=0; capActividad=Date.now();
         setCapVisibility(false);
         // Activar capital ahora que el PIN fue verificado
         ['registro','analisis','capital','resumen','compromisos','categorias'].forEach(n=>{
@@ -4863,6 +5041,7 @@ function showTab(name) {
       });
       return;
     }
+    capSalida=0; capActividad=Date.now();
     renderCapital();
   }
   if(name==='analisis')    renderDailyAnalysis();
