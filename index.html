@@ -1585,6 +1585,10 @@ body.cap-velo #cap-wrap,body.cap-velo #kpi-capital-box{filter:blur(16px)}
   .cxr-anillo{width:280px;flex-shrink:0}
   .cxr-ley{flex:1}
 }
+
+.cxr-c-otra{font-size:9.5px;color:var(--t3);margin-top:3px;font-weight:600}
+.cxr-ley button{cursor:pointer}
+@media(hover:hover){.cxr-ley button:hover{background:var(--s1)}}
 </style>
 </head>
 <body>
@@ -3986,17 +3990,17 @@ function renderCats() {
     const resto=segs.slice(6);
     segs=segs.slice(0,6).concat([{name:'Otras', val:resto.reduce((x,y)=>x+y.val,0), prev:resto.reduce((x,y)=>x+y.prev,0), n:resto.reduce((x,y)=>x+y.n,0), color:'#9AA4B2', otras:true, cuantas:resto.length}]);
   }
-  window._cxSegs=segs; window._cxTotal=total; window._cxEsG=esG; window._cxPrevMes=prev.mes;
+  window._cxHover=null; window._cxSegs=segs; window._cxTotal=total; window._cxEsG=esG; window._cxPrevMes=prev.mes;
   if(!segs.some(x=>x.name===window._cxSelNombre)) window._cxSelNombre=null;
   const donutHTML=segs.length?`<div class="cxr">
-    <div class="cxr-hd"><span><i class="ti ti-chart-donut-3"></i>Cómo se reparte</span><small>toca una porción</small></div>
+    <div class="cxr-hd"><span><i class="ti ti-chart-donut-3"></i>Cómo se reparte</span><small>${CX_HOVER?'pasa el mouse · clic para ver detalle':'toca para resaltar · otra vez para ver detalle'}</small></div>
     <div class="cxr-cuerpo">
       <div class="cxr-anillo">
         <canvas id="donutChart" role="img" aria-label="Distribución por categoría"></canvas>
         <div class="cxr-centro" id="cxr-centro"></div>
       </div>
       <div class="cxr-ley">${segs.map((x,k)=>{ const pc=total?x.val/total*100:0;
-        return `<button style="--c:${x.color};--w:${pc}%" onclick="cxSeleccionar(${k})">
+        return `<button style="--c:${x.color};--w:${pc}%" onclick="cxTocar(${k})" onmouseenter="cxVistaPrevia(${k})" onmouseleave="cxVistaPrevia(null)">
           <span class="cxr-ley-ico">${x.otras?'<i class="ti ti-dots"></i>':catIcoHTML(x.name)}</span>
           <span class="cxr-ley-t"><b>${esc(x.name)}</b><small>${fmt(x.val)}${x.otras?` · ${x.cuantas} categorías`:''}</small><i></i></span>
           <span class="cxr-ley-p">${pc<1?'<1':Math.round(pc)}%</span>
@@ -4063,9 +4067,11 @@ function renderCats() {
       plugins:[pista],
       options:{responsive:true,maintainAspectRatio:false,cutout:'68%',layout:{padding:12},
         animation:{animateRotate:true,animateScale:true,duration:900,easing:'easeOutQuart'},
-        events:['click'],
-        onClick:(e,els)=>{ if(els&&els.length) cxSeleccionar(els[0].index); else if(window._cxSelNombre) cxSeleccionar(null); },
+        events: CX_HOVER ? ['mousemove','mouseout','click'] : ['click'],
+        onHover:(e,els)=>{ if(!CX_HOVER) return; const k=els&&els.length?els[0].index:null; e.native.target.style.cursor=k===null?'default':'pointer'; cxVistaPrevia(k); },
+        onClick:(e,els)=>{ if(els&&els.length) cxTocar(els[0].index); else if(window._cxSelNombre){ window._cxSelNombre=null; cxRefrescar(); } },
         plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+    if(CX_HOVER) canvas.addEventListener('mouseleave',()=>{ canvas.style.cursor='default'; cxVistaPrevia(null); });
     pintarCxCentro();
     document.querySelectorAll('.cxr-ley button').forEach((b,k)=>b.classList.toggle('on',k===cxSelIdx()));
     document.querySelector('.cxr').classList.toggle('con-sel',cxSelIdx()!==null);
@@ -4073,19 +4079,50 @@ function renderCats() {
 }
 
 // ── Anillo de categorías: selección y centro ──
-function cxSelIdx(){ const segs=window._cxSegs||[]; const k=segs.findIndex(x=>x.name===window._cxSelNombre); return k<0?null:k; }
-function cxColores(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((x,k)=>sel===null||sel===k?x.color:(x.color.length===7?x.color+'38':x.color)); }
-function cxOffsets(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((_,k)=>sel===k?10:0); }
-function cxSeleccionar(k){
+// En el Mac (con mouse): pasar por encima levanta la porción y un clic abre su detalle.
+// En el iPhone: el primer toque la resalta y el segundo abre el detalle.
+const CX_HOVER=matchMedia('(hover: hover) and (pointer: fine)').matches;
+function cxSelIdx(){
   const segs=window._cxSegs||[];
-  const nombre = k===null||k===undefined ? null : segs[k].name;
-  window._cxSelNombre = window._cxSelNombre===nombre ? null : nombre;
-  sonido('tap');
+  if(window._cxHover!==null && window._cxHover!==undefined && segs[window._cxHover]) return window._cxHover;
+  const k=segs.findIndex(x=>x.name===window._cxSelNombre); return k<0?null:k;
+}
+function cxColores(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((x,k)=>sel===null||sel===k?x.color:(x.color.length===7?x.color+'38':x.color)); }
+function cxOffsets(){ const sel=cxSelIdx(); return (window._cxSegs||[]).map((_,k)=>sel===k?14:0); }
+function cxRefrescar(){
   if(donutInst){ const d=donutInst.data.datasets[0]; d.backgroundColor=cxColores(); d.offset=cxOffsets(); donutInst.update(); }
   pintarCxCentro();
   const sel=cxSelIdx();
   document.querySelectorAll('.cxr-ley button').forEach((b,i)=>b.classList.toggle('on',i===sel));
   const box=document.querySelector('.cxr'); if(box) box.classList.toggle('con-sel',sel!==null);
+}
+function cxVistaPrevia(k){
+  if(!CX_HOVER || window._cxHover===k) return;
+  window._cxHover=k; cxRefrescar();
+}
+function cxTocar(k){
+  const x=(window._cxSegs||[])[k]; if(!x) return;
+  if(CX_HOVER || window._cxSelNombre===x.name) abrirDetalleCat(x);
+  else { sonido('tap'); window._cxSelNombre=x.name; cxRefrescar(); }
+}
+function cxSeleccionar(k){ cxTocar(k); }
+// Abre la tarjeta de la categoría (igual que al tocarla en la lista) y la trae a la vista
+function abrirDetalleCat(x){
+  sonido('tap');
+  window._cxHover=null; window._cxSelNombre=x.name;
+  const ents=window._cxEnts||[];
+  if(x.otras){ // "Otras" agrupa varias: lleva a la lista de categorías
+    const sec=[...document.querySelectorAll('#catv2-wrap .cx-sec')][0];
+    if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); return;
+  }
+  if(!ents.some(e=>e.name===x.name)) return;
+  // Se espera a que la gráfica termine de atender el clic antes de volver a dibujarla
+  setTimeout(()=>{ catAbierta=x.name; renderCats();
+  requestAnimationFrame(()=>{
+    const card=document.querySelector('#catv2-wrap .cx-card.open'); if(!card) return;
+    const y=card.getBoundingClientRect().top+window.scrollY-(document.querySelector('header,.hdr,.topbar')?.offsetHeight||70)-12;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  }); },0);
 }
 function pintarCxCentro(){
   const el=document.getElementById('cxr-centro'); if(!el) return;
@@ -4101,7 +4138,7 @@ function pintarCxCentro(){
   else vs=`<em>nuevo este mes</em>`;
   el.style.setProperty('--c',x.color); el.classList.add('sel');
   el.innerHTML=`<span class="cxr-c-ico">${x.otras?'<i class="ti ti-dots"></i>':catIcoHTML(x.name)}</span>
-    <span class="cxr-c-nom">${esc(x.name)}</span><b class="cxr-c-val">${fmtCap(x.val)}</b><small>${pc<1?'<1':Math.round(pc)}% del total</small>${vs}`;
+    <span class="cxr-c-nom">${esc(x.name)}</span><b class="cxr-c-val">${fmtCap(x.val)}</b><small>${pc<1?'<1':Math.round(pc)}% del total</small>${vs}${!CX_HOVER&&window._cxSelNombre===x.name?'<span class="cxr-c-otra">Toca otra vez para ver detalle</span>':''}`;
 }
 
 // Detalle de una categoría: evolución de 12 meses, movimientos del mes y botón Editar
